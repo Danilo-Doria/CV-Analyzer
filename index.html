@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>cv-analyzer</title>
+  </head>
+  <body class="bg-black">
+
+    <section class="min-h-screen bg-slate-950 flex items-center justify-center p-6">
+      <div class="w-full max-w-5xl">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl p-8">
+
+          <div class="text-center mb-8">
+            <h1 class="text-5xl font-bold text-white mb-3">CV Analyzer</h1>
+            <p class="text-slate-400 text-lg"> Analiza currículums utilizando inteligencia artificial</p>
+          </div>
+
+          <!-- PDF INPUT -->
+          <div class="flex flex-col gap-5">
+            
+            <label for="cvFile" class="w-full min-h-[300px] bg-slate-950 border-2 border-dashed border-slate-700 hover:border-cyan-500 rounded-2xl p-5 flex flex-col items-center justify-center gap-3 cursor-pointer transition text-center group">
+              
+              <svg class="w-12 h-12 text-slate-500 group-hover:text-cyan-400 transition" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
+              </svg>
+
+              <span id="fileLabel" class="text-slate-400 group-hover:text-slate-200 text-lg transition">
+                Arrastra tu CV aquí o <span class="text-cyan-500 underline">haz clic para buscar</span>
+              </span>
+              <span class="text-slate-600 text-xs">Solo formato PDF</span>
+              
+              <input type="file" id="cvFile" accept=".pdf" class="hidden" />
+            </label>
+
+            <button id="analyzeBtn" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold py-4 rounded-2xl transition-all duration-300 hover:scale-[1.02] cursor-pointer"> 
+              Analizar CV
+            </button>
+            
+          </div>
+
+          <!-- RESULT -->
+          <div id="result" class="hidden mt-8 bg-slate-950 border border-slate-800 rounded-2xl p-6">
+            
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
